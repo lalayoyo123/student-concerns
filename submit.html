@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Submit a Concern</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Submit a Concern</h2>
+
+  <form id="concernForm">
+    <label>Describe your concern:</label><br>
+    <textarea id="concern" required></textarea><br><br>
+
+    <label>Your name (optional):</label><br>
+    <input type="text" id="name" placeholder="Anonymous"><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="message"></p>
+
+  <script>
+    document.getElementById("concernForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      
+      const concern = document.getElementById("concern").value;
+      const name = document.getElementById("name").value;
+      
+      const response = await fetch("http://127.0.0.1:5000/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ concern, name })
+      });
+
+      const result = await response.json();
+      document.getElementById("message").innerText = result.message;
+      document.getElementById("concernForm").reset();
+    });
+  </script>
+</body>
+</html>
